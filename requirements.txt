@@ -1,6 +1,6 @@
 python-telegram-bot==20.7
 trafilatura==1.8.1
-yt-dlp==2024.1.4
+yt-dlp==2024.12.13
 instaloader==4.10.3
 anthropic==0.23.1
 notion-client==2.2.1
