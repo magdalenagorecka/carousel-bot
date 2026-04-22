@@ -36,4 +36,9 @@ Odpowiedz TYLKO w tym formacie JSON (bez markdown, bez ```json):
     )
 
     text = message.content[0].text.strip()
-    return json.loads(text)
+    # Extract JSON object if Claude added surrounding text
+    import re
+    match = re.search(r'\{[\s\S]*\}', text)
+    if not match:
+        raise ValueError(f"Brak JSON w odpowiedzi Claude: {text[:200]}")
+    return json.loads(match.group(0))
